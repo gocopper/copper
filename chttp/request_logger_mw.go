@@ -96,3 +96,9 @@ func (rw *requestLoggerRw) WriteHeader(statusCode int) {
 	rw.internal.WriteHeader(statusCode)
 	rw.statusCode = statusCode
 }
+
+// Unwrap returns the underlying http.ResponseWriter so that http.NewResponseController
+// can reach optional interfaces like http.Flusher (required for server-sent events).
+func (rw *requestLoggerRw) Unwrap() http.ResponseWriter {
+	return rw.internal
+}
