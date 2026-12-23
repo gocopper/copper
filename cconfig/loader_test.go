@@ -57,3 +57,29 @@ func TestLoader_Load(t *testing.T) {
 		assert.Contains(t, err.Error(), "key is being overridden when key overrides are disabled")
 	})
 }
+
+func TestLoader_LoadOverridesWithoutExtends(t *testing.T) {
+	t.Parallel()
+
+	dir := cconfigtest.SetupDirWithConfigs(t, map[string]string{
+		"test.toml": `
+			[group1]
+			key1 = "original"
+		`,
+	})
+	fp := cconfig.Path(path.Join(dir, "test.toml"))
+	configs, err := cconfig.NewWithKeyOverrides(fp, `group1.key1="override"`)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var config struct {
+		Key1 string `toml:"key1"`
+	}
+	if err := configs.Load("group1", &config); err != nil {
+		t.Fatal(err)
+	}
+	if config.Key1 != "override" {
+		t.Errorf("group1.key1 = %q, want %q", config.Key1, "override")
+	}
+}
