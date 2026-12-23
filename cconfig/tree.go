@@ -48,15 +48,12 @@ func loadTree(fp, overrides string, disableKeyOverrides bool) (*toml.Tree, error
 		})
 	}
 
-	// If the TOML tree does not have a top-level 'extends' key, we can return the tree as-is
-	if !tree.Has("extends") {
-		return tree, nil
-	}
-
 	parentFilePaths := make([]string, 0)
 
 	// The extends key can be a string or a list of strings representing the config file paths that need to be loaded
 	switch extends := tree.Get("extends").(type) {
+	case nil:
+		// No parent files to load.
 	case string:
 		parentFilePaths = append(parentFilePaths, extends)
 
