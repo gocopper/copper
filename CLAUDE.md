@@ -24,6 +24,7 @@ merge_method: squash
 
 - `./scripts/check.sh` builds, vets and tests. One package: `go test ./csql/...`.
 - Run one check at a time on a machine: `TestServer_Run` always uses port 8999, so two clash.
+- `./scripts/signals.sh` prints downloads, stars, issues and pull requests from GitHub.
 - `check.sh` skips three `chttp` HTML tests that already fail on main; the script says why.
 - `csql` needs cgo and a C compiler for SQLite; no database server is needed.
 - `make test` writes its coverage to one file in `/tmp`, so don't run two at once.
