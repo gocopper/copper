@@ -42,7 +42,7 @@ Copper is a Go toolkit complete with everything you need to build web apps. It f
 <p>Includes CLI, lint, dev server, config management, and more!</p>
 
 #### 🔩 First-party packages
-<p>Copper includes packages for publish/subscribe messaging and sending email.</p>
+<p>Copper includes packages for publish/subscribe messaging, sending email, and background jobs (github.com/gocopper/pkg/cjobs) that are saved in your app's Postgres database and retried.</p>
 
 
 <br />
