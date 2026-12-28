@@ -4,9 +4,11 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net"
 	"net/http"
 	"time"
 
+	"github.com/gocopper/copper/cerrors"
 	"github.com/gocopper/copper/clifecycle"
 	"github.com/gocopper/copper/clogger"
 )
@@ -47,6 +49,11 @@ func (s *Server) Run() error {
 	s.internal.Addr = fmt.Sprintf(":%d", s.config.Port)
 	s.internal.Handler = s.handler
 
+	listener, err := net.Listen("tcp", s.internal.Addr)
+	if err != nil {
+		return cerrors.New(err, fmt.Sprintf("failed to listen on port %d", s.config.Port), nil)
+	}
+
 	s.lc.Go(func(ctx context.Context) {
 		<-s.lc.Shutdown()
 		s.logger.Info("Shutting down http server..")
@@ -56,16 +63,16 @@ func (s *Server) Run() error {
 		}
 	})
 
-	go func() {
+	s.lc.Go(func(context.Context) {
 		s.logger.
 			WithTags(map[string]interface{}{"port": s.config.Port}).
 			Info("Starting http server..")
 
-		err := s.internal.ListenAndServe()
+		err := s.internal.Serve(listener)
 		if err != nil && !errors.Is(err, http.ErrServerClosed) {
 			s.logger.Error("Server did not close cleanly", err)
 		}
-	}()
+	})
 
 	return nil
 }
