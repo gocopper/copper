@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"reflect"
 	"strings"
 	"sync"
 	"time"
@@ -229,7 +230,16 @@ func (q *querier) Select(ctx context.Context, dest any, query string, args ...an
 		return err
 	}
 
-	return q.getExecutor(ctx).SelectContext(ctx, dest, query, args...)
+	if err := q.getExecutor(ctx).SelectContext(ctx, dest, query, args...); err != nil {
+		return err
+	}
+
+	// sqlx leaves a nil slice unchanged for zero rows. Encode it as [] in JSON.
+	rows := reflect.ValueOf(dest).Elem()
+	if rows.IsNil() {
+		rows.Set(reflect.MakeSlice(rows.Type(), 0, 0))
+	}
+	return nil
 }
 
 func (q *querier) Exec(ctx context.Context, query string, args ...any) (sql.Result, error) {

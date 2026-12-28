@@ -42,7 +42,7 @@ Copper is a Go toolkit complete with everything you need to build web apps. It f
 <p>Includes CLI, lint, dev server, config management, and more!</p>
 
 #### 🔩 First-party packages
-<p>Includes packages for authentication, pub/sub, queues, emails, and websockets.</p>
+<p>Copper includes packages for publish/subscribe messaging and sending email.</p>
 
 
 <br />
@@ -54,7 +54,7 @@ Copper is a Go toolkit complete with everything you need to build web apps. It f
 
 ## Getting Started
 
-Head over to the documentation to get started - [https://docs.gocopper.dev/](https://docs.gocopper.dev/getting-started)
+[Install Copper](https://docs.gocopper.dev/getting-started/installation), then [follow the tutorial](https://docs.gocopper.dev/getting-started/tutorial) to build your first app.
 
 Join us on Discord here - https://discord.gg/fT2AEZyM6A
 
