@@ -8,6 +8,8 @@ vcs: jj
 main: main
 check: ./scripts/check.sh
 merge: ./scripts/merge.sh
+github: gocopper/copper
+merge_method: squash
 ```
 
 ## Layout
