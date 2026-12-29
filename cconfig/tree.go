@@ -48,9 +48,9 @@ func loadTree(fp, overrides string, disableKeyOverrides bool) (*toml.Tree, error
 		})
 	}
 
-	// If the TOML tree does not have a top-level 'extends' key, we can return the tree as-is
+	// If the TOML tree does not have a top-level 'extends' key, there are no parents to merge
 	if !tree.Has("extends") {
-		return tree, nil
+		return applyOverrides(tree, overrides, disableKeyOverrides)
 	}
 
 	parentFilePaths := make([]string, 0)
@@ -102,7 +102,11 @@ func loadTree(fp, overrides string, disableKeyOverrides bool) (*toml.Tree, error
 		}
 	}
 
-	// Apply overrides
+	return applyOverrides(tree, overrides, disableKeyOverrides)
+}
+
+// applyOverrides merges each of the ';' separated TOML overrides into the tree
+func applyOverrides(tree *toml.Tree, overrides string, disableKeyOverrides bool) (*toml.Tree, error) {
 	for _, ov := range strings.Split(overrides, ";") {
 		t, err := toml.Load(ov)
 		if err != nil {
