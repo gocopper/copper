@@ -66,6 +66,8 @@ func (lc *Lifecycle) OnStop(fn func(ctx context.Context) error) {
 func (lc *Lifecycle) Go(fn func(ctx context.Context)) {
 	lc.wg.Add(1)
 	go func() {
+		// Deferred first so it runs last: Stop must not return before a panic is logged.
+		defer lc.wg.Done()
 		defer func() {
 			if r := recover(); r != nil {
 				lc.logger.WithTags(map[string]interface{}{
@@ -74,7 +76,6 @@ func (lc *Lifecycle) Go(fn func(ctx context.Context)) {
 				}).Error("[copper] Panic in goroutine", nil)
 			}
 		}()
-		defer lc.wg.Done()
 		fn(lc.ctx)
 	}()
 }
