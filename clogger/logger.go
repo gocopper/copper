@@ -216,10 +216,10 @@ func (l *LoggerImpl) logJSON(dest io.Writer, lvl Level, msg string, err error) {
 	}
 
 	if err != nil {
-		dict["error"] = cerrors.WithoutTags(err).Error()
+		dict["error"] = errorText(err)
 	}
 
-	if redactedTags, err := redactJSONObject(mergeTags(cerrors.Tags(err), l.tags), l.redactFields); err != nil {
+	if redactedTags, err := redactJSONObject(jsonTags(mergeTags(cerrors.Tags(err), l.tags)), l.redactFields); err != nil {
 		dict["tags"] = cerrors.New(err, "tag redaction failed", nil).Error()
 	} else {
 		dict["tags"] = redactedTags
